@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "jira-ai-pm"
+version = "0.1.0"
+description = "AI-powered Jira ticket generator from PRD documents, built on TPM best practices"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "click>=8.1",
+    "rich>=13.0",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+    "pdfplumber>=0.11; extra == 'pdf'",
+]
+
+[project.optional-dependencies]
+pdf = ["pdfplumber>=0.11"]
+dev = ["pytest>=8.0", "pytest-mock>=3.14", "responses>=0.25"]
+
+[project.scripts]
+jira-ai-pm = "src.main:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "prompts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
